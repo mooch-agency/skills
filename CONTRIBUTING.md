@@ -24,6 +24,7 @@ Every `SKILL.md` follows the same shape:
    user-invocable: true
    ---
    ```
+   Keep `description` on one unquoted line and avoid a colon followed by a space (`: `) inside it. YAML reads `word: word` as a nested key, which breaks the frontmatter (GitHub shows "mapping values are not allowed in this context"). Use a full stop or comma instead, or quote the whole value. Validate before pushing: `ruby -ryaml -E UTF-8 -e 'Dir.glob("**/SKILL.md").each{|f|YAML.safe_load(File.read(f,encoding:"UTF-8")[/\A---\n(.*?)\n---/m,1]) rescue abort("#{f}: #{$!.message}")}; puts "frontmatter ok"'`
 2. **The moochbot byline**, as an HTML comment directly under the frontmatter:
    ```
    <!-- moochbot byline: built and maintained by Moochbot for mooch.agency. -->

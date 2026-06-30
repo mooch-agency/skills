@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Strip the most common AI writing patterns from a draft. Returns a cleaned version plus a changelog of what it fixed. Use when the user says "/deslop", "de-slop this", "remove the AI tells", or "clean up this draft". An editor, not a ghostwriter: it does not generate writing, only cleans writing you have already done.
+description: Strip the most common AI writing patterns from a draft. Returns a cleaned version plus a changelog of what it fixed. Use when the user says "/deslop", "de-slop this", "remove the AI tells", or "clean up this draft". An editor, not a ghostwriter. It does not generate writing, only cleans writing you have already done.
 user-invocable: true
 ---
 

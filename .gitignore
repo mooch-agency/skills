@@ -1,0 +1,4 @@
+# Transient transcript / audio output from save-to-reading
+out/
+*.mp3
+.DS_Store

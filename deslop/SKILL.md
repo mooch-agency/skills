@@ -66,6 +66,10 @@ Apply every rule below. If a pattern appears, fix it. If it doesn't appear, move
 - Flag: "Take Slack, for example. By focusing on seamless team communication, they transformed how modern workplaces collaborate."
 - Fix: "Slack solved the wrong problem brilliantly. Nobody needed another messaging app, but everyone needed a place to dump links and pretend they'd read them later."
 
+**13. Passive voice.** Rewrite passive constructions in active voice. The subject does the thing. No exceptions: writing to the reader, writing for someone else, writing as someone else. Every sentence, every context.
+- Flag: "The decision was made to close the waitlist." / "An analysis was performed." / "Mistakes were made."
+- Fix: "We closed the waitlist." / "We analysed it." / "We got it wrong."
+
 ## How to apply
 
 1. Read the full draft first.
@@ -97,3 +101,4 @@ Scan this while editing, with or without the AI.
 10. **Copy-paste metaphors**: same phrase repeated word-for-word
 11. **Overexplaining the obvious**: explaining how doors work before letting you through
 12. **Generic examples**: could apply to any company, any product, any situation
+13. **Passive voice**: subject missing, action buried, no one responsible

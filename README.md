@@ -1,70 +1,60 @@
 # mooch-agency/skills
 
-Mooch's house skills and website prompts. One public repo, one edit point. Iterate locally, push to publish.
+Mooch's house skills, packaged as a Claude Code plugin. One repo, one edit point. Iterate locally, push to publish, everyone stays fresh.
 
-These are [Claude Code skills](https://docs.claude.com/en/docs/claude-code): a folder per skill, each holding a `SKILL.md` with YAML frontmatter (a `name` and a `description` that tells the agent when to fire) and the instructions below it. The fork model follows Matt Pocock's: a flat repo of self-contained skills you can lift wholesale or cherry-pick.
+These are [Claude Code skills](https://docs.claude.com/en/docs/claude-code): a folder per skill under [`skills/`](./skills), each holding a `SKILL.md` with YAML frontmatter (a `name` and a `description` that tells the agent when to fire) and the instructions below it. Fork it, lift a single skill, or install the whole set as a plugin that auto-updates.
 
 ## Skills
 
 | Skill | What it does |
 | --- | --- |
-| [`save-to-reading`](./save-to-reading) | Turn a YouTube video URL or an article URL into a Notion Reading DB entry: cleaned body, properties, and a take. Creates the DB if none exists. |
-| [`soundlikeme`](./soundlikeme) | Learn a writing voice from 2-3 samples, then rewrite any draft to match it. Returns the rewrite plus a voice changelog. |
-| [`baby-app`](./baby-app) | Spin up a throwaway design prototype, iterate until it feels right, then extract the patterns. Discovery only. |
-| [`vl`](./vl) | Toggle low-verbosity mode: fewest words for a clear answer, without constraining the thinking. |
-| [`content-audit`](./content-audit) | Audit any public website for content issues (broken links, pricing inconsistencies, contradictions, stale content) and return a client-ready report. |
-| [`deslop`](./deslop) | Strip common AI writing patterns from a draft. Returns a cleaned version plus a changelog. Also a [website prompt](https://mooch.agency/prompts/deslop). |
-| [`pre-launch-website-check`](./pre-launch-website-check) | Audit any marketing/brand site across 10 disciplines (SEO, accessibility, performance, design-system, security, privacy, content, mobile, trust, analytics). Two modes: check (report) and apply (fix safe items, flag the rest). |
+| [`save-to-reading`](./skills/save-to-reading) | Turn a YouTube video URL or an article URL into a Notion Reading DB entry: cleaned body, properties, and a take. Creates the DB if none exists. |
+| [`soundlikeme`](./skills/soundlikeme) | Learn a writing voice from 2-3 samples, then rewrite any draft to match it. Returns the rewrite plus a voice changelog. |
+| [`baby-app`](./skills/baby-app) | Spin up a throwaway design prototype, iterate until it feels right, then extract the patterns. Discovery only. |
+| [`vl`](./skills/vl) | Toggle low-verbosity mode: fewest words for a clear answer, without constraining the thinking. |
+| [`content-audit`](./skills/content-audit) | Audit any public website for content issues (broken links, pricing inconsistencies, contradictions, stale content) and return a client-ready report. |
+| [`deslop`](./skills/deslop) | Strip common AI writing patterns from a draft. Returns a cleaned version plus a changelog. Also a [website prompt](https://mooch.agency/prompts/deslop). |
+| [`pre-launch-website-check`](./skills/pre-launch-website-check) | Run a pre-launch health check on a marketing or brand site: 10 discipline audits in parallel, then report (check) or fix safe items and flag the rest (apply). |
 
-## pre-launch-website-check: why this exists
+## Install
 
-There are good single-discipline CLI tools (Lighthouse for performance, axe-core for accessibility, linkinator for broken links) and a few multi-discipline ones (webhint covers 7 categories, SEOmator's CLI covers 20). None of them combine all 10 disciplines into one pass with auto-fix.
+### 1. As a plugin, auto-updating (recommended)
 
-What this skill adds that nothing else does:
-
-- **Design-system conformance** (hardcoded tokens, duplicated components, motion drift)
-- **Privacy and consent** (cookie posture, third-party script disclosure, GDPR)
-- **Trust and contactability** (footer completeness, working mailto/tel, social link resolution)
-- **Analytics and events** (Vercel Analytics/Speed Insights presence, PII in payloads, consent-gating)
-- **Auto-fix mode** ("apply" fixes safe items in the working tree and flags the rest for manual review)
-
-The safety model: a fix is auto-applied only when it's unambiguous (one correct answer), reversible (adding, not rewriting), touches 5 lines or fewer, and requires no design decision. Everything else is reported for human review.
-
-### Pilot benchmark (mooch.agency, 18 pages)
-
-| Metric | Value |
-| --- | --- |
-| Runtime | 12 minutes |
-| Token cost | 114k tokens |
-| Tool calls | 78 |
-| Findings | 28 (4 high, 9 medium, 9 low, 6 info) |
-| Auto-fixed | 6 items |
-| Flagged for review | 16 items |
-
-Tools used under the hood: Lighthouse, linkinator, html-validate (all via npx, no global install). For deeper SEO coverage, pair with [claude-seo](https://github.com/AgriciDaniel/claude-seo) (25 sub-skills, 10k stars, covers E-E-A-T, structured data, AEO/GEO).
-
-## How to use these
-
-### Fork and lift
-
-Fork this repo, or copy any single skill folder into your own `~/.claude/skills/` (local) or your project's `.claude/skills/`. Each folder is self-contained. `save-to-reading` bundles its transcript helper under `save-to-reading/scripts/`.
-
-### Pull fresh each session (Mooch setup)
-
-Local Claude Code sessions pull this repo into the skills path at session start via a hook, and cloud routines clone it in their env setup script. Both scripts live in [`install/`](./install):
-
-- [`install/sessionstart-hook.sh`](./install/sessionstart-hook.sh): SessionStart hook for local Claude Code.
-- [`install/cloud-setup.sh`](./install/cloud-setup.sh): clones this repo and installs the third-party deps for a fresh cloud environment.
-
-### Read on demand from Notion
-
-Notion AI fetches a skill straight from the repo via the GitHub connector. Raw file pattern:
+Install once, stay fresh. Claude Code pulls the latest from GitHub at startup.
 
 ```
-https://raw.githubusercontent.com/mooch-agency/skills/main/<skill>/SKILL.md
+/plugin marketplace add mooch-agency/skills
+/plugin install skills@mooch-agency
 ```
 
-No mirror, no sync. The repo is the single source of truth.
+Turn on marketplace auto-update and every session starts with the current skills, no manual pulls. GitHub stays the single source of truth; Claude Code does the fetching. This is the path we use ourselves: we edit a skill locally, push, and it lands everywhere on the next startup.
+
+### 2. Copy a single skill (simple, static)
+
+Lift any one folder into your own skills path, no plugin needed:
+
+```
+cp -R skills/deslop ~/.claude/skills/deslop     # global
+# or into a project: cp -R skills/deslop .claude/skills/deslop
+```
+
+Each folder is self-contained. `save-to-reading` bundles its transcript helper under `save-to-reading/scripts/`. Copies are a point-in-time snapshot: re-copy to update.
+
+### 3. Other agents (Cursor, Codex, etc.)
+
+Cross-agent install via [skills.sh](https://skills.sh):
+
+```
+npx skills add mooch-agency/skills
+```
+
+### Read on demand from Notion / the web
+
+Fetch a skill straight from the repo via the GitHub connector or the raw URL:
+
+```
+https://raw.githubusercontent.com/mooch-agency/skills/main/skills/<skill>/SKILL.md
+```
 
 ## Third-party skills (installed from source, never republished here)
 
@@ -74,7 +64,7 @@ Mooch installs these from their upstreams, never copies them in:
 - `web-design-guidelines`, `writing-guidelines`: `npx skills add vercel-labs/agent-skills`.
 - Google Workspace CLI (`gws`, a tool not a skill): `npm i -g @googleworkspace/cli`.
 
-See [`install/cloud-setup.sh`](./install/cloud-setup.sh) for the exact commands.
+See [`install/cloud-setup.sh`](./install/cloud-setup.sh) for the exact commands we run in a fresh cloud environment.
 
 ## Contributing
 

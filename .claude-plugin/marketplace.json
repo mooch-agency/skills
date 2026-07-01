@@ -1,0 +1,12 @@
+{
+  "name": "mooch-agency",
+  "owner": { "name": "Mooch", "url": "https://mooch.agency" },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Mooch's house skills: writing, research, and workflow tools.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -4,13 +4,16 @@ This repo is the single source of truth for Mooch's house skills. Add a skill on
 
 ## Folder format
 
-One folder per skill, named in lowercase kebab-case (`save-to-reading`, not `Save To Reading` or `/read`). Each folder holds a `SKILL.md`. Bundle any helper scripts under a `scripts/` subfolder inside the skill (see `save-to-reading/scripts/`).
+One folder per skill under `skills/`, named in lowercase kebab-case (`save-to-reading`, not `Save To Reading` or `/read`). Each folder holds a `SKILL.md`. Bundle any helper scripts under a `scripts/` subfolder inside the skill (see `skills/save-to-reading/scripts/`).
 
 ```
-<skill-name>/
-  SKILL.md
-  scripts/        (optional, for bundled helpers)
+skills/
+  <skill-name>/
+    SKILL.md
+    scripts/        (optional, for bundled helpers)
 ```
+
+`skills/` is the plugin's default scan path (declared in `.claude-plugin/plugin.json`), so a new folder here is picked up automatically. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` on a notable release.
 
 ## SKILL.md structure
 

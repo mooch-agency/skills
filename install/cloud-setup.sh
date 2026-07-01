@@ -21,6 +21,8 @@ claude plugin install skills@mooch-agency || \
 echo "==> Installing third-party skill packs (from claude-plugins-official)"
 # Mooch's packs come from the anthropics/claude-plugins-official marketplace.
 # Install each as <plugin>@claude-plugins-official. Never copy these into the repo.
+claude plugin marketplace add anthropics/claude-plugins-official || \
+  echo "  warn: could not add claude-plugins-official marketplace, continuing" >&2
 for plugin in anthropic-skills superpowers product-management marketing engineering design supabase frontend-design; do
   claude plugin install "${plugin}@claude-plugins-official" || \
     echo "  warn: could not install ${plugin}, continuing" >&2

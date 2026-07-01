@@ -14,6 +14,34 @@ These are [Claude Code skills](https://docs.claude.com/en/docs/claude-code): a f
 | [`vl`](./vl) | Toggle low-verbosity mode: fewest words for a clear answer, without constraining the thinking. |
 | [`content-audit`](./content-audit) | Audit any public website for content issues (broken links, pricing inconsistencies, contradictions, stale content) and return a client-ready report. |
 | [`deslop`](./deslop) | Strip common AI writing patterns from a draft. Returns a cleaned version plus a changelog. Also a [website prompt](https://mooch.agency/prompts/deslop). |
+| [`best-practices`](./best-practices) | Audit any marketing/brand site across 10 disciplines (SEO, accessibility, performance, design-system, security, privacy, content, mobile, trust, analytics). Two modes: check (report) and apply (fix safe items, flag the rest). |
+
+## best-practices: why this exists
+
+There are good single-discipline CLI tools (Lighthouse for performance, axe-core for accessibility, linkinator for broken links) and a few multi-discipline ones (webhint covers 7 categories, SEOmator's CLI covers 20). None of them combine all 10 disciplines into one pass with auto-fix.
+
+What this skill adds that nothing else does:
+
+- **Design-system conformance** (hardcoded tokens, duplicated components, motion drift)
+- **Privacy and consent** (cookie posture, third-party script disclosure, GDPR)
+- **Trust and contactability** (footer completeness, working mailto/tel, social link resolution)
+- **Analytics and events** (Vercel Analytics/Speed Insights presence, PII in payloads, consent-gating)
+- **Auto-fix mode** ("apply" fixes safe items in the working tree and flags the rest for manual review)
+
+The safety model: a fix is auto-applied only when it's unambiguous (one correct answer), reversible (adding, not rewriting), touches 5 lines or fewer, and requires no design decision. Everything else is reported for human review.
+
+### Pilot benchmark (mooch.agency, 18 pages)
+
+| Metric | Value |
+| --- | --- |
+| Runtime | 12 minutes |
+| Token cost | 114k tokens |
+| Tool calls | 78 |
+| Findings | 28 (4 high, 9 medium, 9 low, 6 info) |
+| Auto-fixed | 6 items |
+| Flagged for review | 16 items |
+
+Tools used under the hood: Lighthouse, linkinator, html-validate (all via npx, no global install). For deeper SEO coverage, pair with [claude-seo](https://github.com/AgriciDaniel/claude-seo) (25 sub-skills, 10k stars, covers E-E-A-T, structured data, AEO/GEO).
 
 ## How to use these
 

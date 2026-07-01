@@ -14,9 +14,9 @@ These are [Claude Code skills](https://docs.claude.com/en/docs/claude-code): a f
 | [`vl`](./vl) | Toggle low-verbosity mode: fewest words for a clear answer, without constraining the thinking. |
 | [`content-audit`](./content-audit) | Audit any public website for content issues (broken links, pricing inconsistencies, contradictions, stale content) and return a client-ready report. |
 | [`deslop`](./deslop) | Strip common AI writing patterns from a draft. Returns a cleaned version plus a changelog. Also a [website prompt](https://mooch.agency/prompts/deslop). |
-| [`best-practices`](./best-practices) | Audit any marketing/brand site across 10 disciplines (SEO, accessibility, performance, design-system, security, privacy, content, mobile, trust, analytics). Two modes: check (report) and apply (fix safe items, flag the rest). |
+| [`pre-launch-website-check`](./pre-launch-website-check) | Audit any marketing/brand site across 10 disciplines (SEO, accessibility, performance, design-system, security, privacy, content, mobile, trust, analytics). Two modes: check (report) and apply (fix safe items, flag the rest). |
 
-## best-practices: why this exists
+## pre-launch-website-check: why this exists
 
 There are good single-discipline CLI tools (Lighthouse for performance, axe-core for accessibility, linkinator for broken links) and a few multi-discipline ones (webhint covers 7 categories, SEOmator's CLI covers 20). None of them combine all 10 disciplines into one pass with auto-fix.
 

@@ -1,18 +1,18 @@
 ---
-name: best-practices
-description: Check and fix general best practices for marketing and brand sites. Two modes. "check" crawls the site, runs 10 discipline audits in parallel, and returns a pass/fail report grouped by severity. "apply" does the same audit, then fixes safe items and flags the rest. Use when asked to "run best practices on [site]", "audit [site]", or "check [site] best practices". Works on any static or server-rendered site with a public URL or local repo.
+name: pre-launch-website-check
+description: Pre-launch website check for marketing and brand sites. Two modes. "check" crawls the site, runs 10 discipline audits in parallel, and returns a pass/fail report grouped by severity. "apply" does the same audit, then fixes safe items and flags the rest. Use when asked to "run a pre-launch check on [site]", "audit [site]", "check [site] before launch", or "run best practices on [site]". Works on any static or server-rendered site with a public URL or local repo.
 user-invocable: true
 ---
 
 <!-- moochbot byline: built and maintained by Moochbot for mooch.agency. -->
 
-Check and fix general best practices for marketing and brand sites. Two modes: check (report) and apply (fix safe items, flag the rest).
+A pre-launch health check for marketing and brand sites: audit 10 disciplines and either report or fix. Two modes: check (report) and apply (fix safe items, flag the rest).
 
 ## How to invoke
 
 ```
-/best-practices check [site-or-repo-path]
-/best-practices apply [site-or-repo-path]
+/pre-launch-website-check check [site-or-repo-path]
+/pre-launch-website-check apply [site-or-repo-path]
 ```
 
 - `check`: audit only. Returns a structured report, changes nothing.
@@ -199,7 +199,7 @@ Not auto-fixable: configuring custom events, consent-gating analytics, verifying
 Report template:
 
 ```markdown
-# Best Practices Report: [site]
+# Pre-Launch Website Check: [site]
 
 **Date:** [date]
 **Mode:** check | apply

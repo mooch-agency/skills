@@ -13,7 +13,7 @@ skills/
     scripts/        (optional, for bundled helpers)
 ```
 
-`skills/` is the plugin's default scan path (declared in `.claude-plugin/plugin.json`), so a new folder here is picked up automatically. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` on a notable release.
+`skills/` is the plugin's default scan path (declared in `.claude-plugin/plugin.json`), so a new folder here is picked up automatically. See [Change tracking](#change-tracking) for versioning.
 
 ## SKILL.md structure
 
@@ -36,6 +36,15 @@ Every `SKILL.md` follows the same shape:
 3. **The instructions**: a one-line summary, then `##` step or section headers. Use `###` for sub-sections. Numbered steps for pipelines, named sections for modes.
 
 Match the structure and tone of the skills already in the repo. Consistency across skills is the point.
+
+## Change tracking
+
+Git history is the fine-grained log. On top of that, a notable change gets one entry that installed users can actually read:
+
+1. Add a bullet to [CHANGELOG.md](./CHANGELOG.md) under a new dated version heading (Keep a Changelog format).
+2. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` to match. The marketplace uses this version to notify installers that an update is available.
+
+Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/capability, **major** = a behaviour change that could surprise an installed user. A typo fix or a comment tweak does not need a version bump; use judgment.
 
 ## House voice
 

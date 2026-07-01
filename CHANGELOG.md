@@ -1,0 +1,22 @@
+# Changelog
+
+Notable changes to Mooch's house skills. Format follows [Keep a Changelog](https://keepachangelog.com).
+Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/capability, **major** = a behaviour change that could surprise an installed user. Git history is the fine-grained log; this file is the human-readable, install-facing summary. Bump the `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` to match a new entry; the marketplace uses it to notify installers of an update.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-07-01
+
+First packaged release: the repo is now a Claude Code plugin marketplace.
+
+### Added
+- Seven house skills under `skills/`: `save-to-reading` (consolidates the old transcribe-video + save-article-to-reading + /read), `soundlikeme`, `baby-app`, `vl`, `content-audit`, `deslop`, `pre-launch-website-check`.
+- `.claude-plugin/plugin.json` + `marketplace.json`: install with `/plugin marketplace add mooch-agency/skills` then `/plugin install skills@mooch-agency`, auto-updating from GitHub at startup.
+- MIT `LICENSE`. `CONTRIBUTING.md` with folder format, byline convention, and the public-safe check.
+- `install/cloud-setup.sh` to install the house-skills plugin + third-party packs in a fresh cloud environment.
+
+### Changed
+- `deslop`: added Rule 13 (passive voice / active voice), matching the website prompt at v1.2.
+
+### Removed
+- The custom `sessionstart-hook.sh`. Native marketplace auto-update replaces it.

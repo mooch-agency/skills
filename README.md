@@ -60,7 +60,7 @@ https://raw.githubusercontent.com/mooch-agency/skills/main/skills/<skill>/SKILL.
 
 Mooch installs these from their upstreams, never copies them in:
 
-- `anthropic-skills`, `superpowers`, `product-management`, `marketing`, `engineering`, `design`, `supabase`, `frontend-design`: from the `anthropics/claude-plugins-official` marketplace, each as `<plugin>@claude-plugins-official`.
+- `superpowers`, `supabase`, `frontend-design`: from the `anthropics/claude-plugins-official` marketplace, each as `<plugin>@claude-plugins-official`. (The other packs Mooch uses, `anthropic-skills`, `product-management`, `marketing`, `engineering`, `design`, are provisioned by Cowork and aren't installable from that marketplace.)
 - `web-design-guidelines`, `writing-guidelines`: `npx skills add vercel-labs/agent-skills`.
 - Google Workspace CLI (`gws`, a tool not a skill): `npm i -g @googleworkspace/cli`.
 

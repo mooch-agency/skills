@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-07-03
+
+### Fixed
+- README third-party section: only `superpowers`, `supabase` and `frontend-design` install from `claude-plugins-official`; the other 5 packs are Cowork-provisioned and were wrongly listed as installable (matches the `cloud-setup.sh` fix in `e8b4cf1`).
+
 ## [0.1.0] - 2026-07-01
 
 First packaged release: the repo is now a Claude Code plugin marketplace.

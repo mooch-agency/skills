@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-07-08
+
+### Changed
+- `soundlikeme`: synced to the public `/soundlikeme` v2.3 prompt. Added Step 4 (output the confirmed profile as a saveable `voice.md` block after the first rewrite, reusable in any new chat), a sample quality check (reject samples under ~200 words or ones that read as AI-written), and a richer Step 1 ask (write it yourself, messy beats polished, voice-note fallback).
+
 ## [0.1.1] - 2026-07-03
 
 ### Fixed

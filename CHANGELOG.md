@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- `which-artifact`: help a team decide which Claude artifacts to build so it does better work. Asks four questions, ranks up to 5 ideas with who each is for, what it makes better and the effort, then builds the first one. Matches the website prompt at mooch.agency/prompts/which-artifact.
+
 ## [0.2.0] - 2026-07-08
 
 ### Changed

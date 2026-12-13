@@ -6,7 +6,7 @@
       "name": "skills",
       "source": "./",
       "description": "Mooch's house skills: writing, research, and workflow tools.",
-      "version": "0.4.1"
+      "version": "0.4.2"
     }
   ]
 }

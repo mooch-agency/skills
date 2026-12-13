@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+
+### Added
+- `swarm-it`: satire. The Swarm It method, 12 doctrines distilled from a viral clip of xQc directing Claude to build a game. Directive mode turns any idea into a Swarm Directive; Audit mode scores a prompt for Swarm Compliance and flags over-specification. Every doctrine is the opposite of how we prompt. Never spawns agents.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

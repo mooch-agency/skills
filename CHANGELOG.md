@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-13
+
+### Changed
+- `swarm-it`: cut to the transcript alone. No doctrines, no modes.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added

@@ -16,7 +16,7 @@ These are [Claude Code skills](https://docs.claude.com/en/docs/claude-code): a f
 | [`deslop`](./skills/deslop) | Strip common AI writing patterns from a draft. Returns a cleaned version plus a changelog. Also a [website prompt](https://mooch.agency/prompts/deslop). |
 | [`pre-launch-website-check`](./skills/pre-launch-website-check) | Run a pre-launch health check on a marketing or brand site: 10 discipline audits in parallel, then report (check) or fix safe items and flag the rest (apply). |
 | [`which-artifact`](./skills/which-artifact) | Help a team decide which Claude artifacts to build so it does better work: four questions, a ranked shortlist, then the first build. Also a [website prompt](https://mooch.agency/prompts/which-artifact). |
-| [`swarm-it`](./skills/swarm-it) | Satire. The Swarm It method for commanding AI teams, from a 138-second viral masterclass: turn any idea into a Swarm Directive, or audit a prompt for Swarm Compliance. Do the opposite of every doctrine. |
+| [`swarm-it`](./skills/swarm-it) | Satire. The complete method for commanding AI teams, in the founder's own words. |
 
 ## Install
 

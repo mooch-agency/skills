@@ -5,6 +5,11 @@ Loose semver: **patch** = wording or fix, **minor** = a new skill or a new rule/
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-13
+
+### Changed
+- `swarm-it`: dropped the byline comment so the file is the transcript alone (deliberate exception to the CONTRIBUTING byline rule).
+
 ## [0.4.1] - 2026-12-13
 
 ### Changed
